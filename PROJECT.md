@@ -52,3 +52,10 @@ Job search across companies, LinkedIn data export upload, news brief, backend, s
 
 - 2026-10-03: v0.1 is client-side only, user brings own API key.
 - 2026-10-03: Do not drive chatgpt.com or automate LinkedIn. Read-on-click only.
+- 2026-10-03: Plain JS ES modules, no build step. Load the repo folder unpacked.
+- 2026-10-03: Chrome does not grant `activeTab` for clicks inside the side panel. The grant comes from opening the panel via the toolbar icon or Alt+Shift+L, or from the right-click item "Use this page in Talking LinkedIn". If the panel button gets an access error, it tells the user to use one of those.
+- 2026-10-03: `contextMenus` permission added for that right-click item. It still reads only on click.
+- 2026-10-03: Host permissions only for `api.anthropic.com` and `api.openai.com`. No LinkedIn host permission.
+- 2026-10-03: Claude is called directly with the `anthropic-dangerous-direct-browser-access` header. Default model `claude-sonnet-5-5`; models are editable in Settings.
+- 2026-10-03: Page text capped at 60k chars. Chats keyed by URL without hash and tracking params (`trk`, `refId`, ...).
+- 2026-10-03: Non-streaming replies in v0.1.
