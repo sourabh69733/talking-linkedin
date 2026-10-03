@@ -41,7 +41,7 @@ Job search across companies, LinkedIn data export upload, news brief, backend, s
 
 ## 5. Progress
 
-- [ ] Scaffold MV3 extension (manifest, side panel, service worker)
+- [x] Scaffold MV3 extension (manifest, side panel, service worker)
 - [ ] Settings: API key + resume (paste text)
 - [ ] "Use this page" capture
 - [ ] Chat with page + resume as context

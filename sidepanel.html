@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Talking LinkedIn</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Talking LinkedIn</h1>
+    <button id="settingsBtn" class="ghost" title="Settings">Settings</button>
+  </header>
+
+  <main id="chatView">
+    <div class="pagebar">
+      <button id="useBtn" class="primary">Use this page</button>
+      <div id="pageInfo" class="pageinfo">No page yet</div>
+      <button id="clearBtn" class="ghost" title="Clear this page's chat" hidden>Clear</button>
+    </div>
+    <div id="notice" class="notice" hidden></div>
+    <div id="messages" class="messages"></div>
+    <div id="suggestions" class="suggestions" hidden>
+      <button data-q="Which of these jobs fit my resume? Rank them and say why.">Which jobs fit my resume?</button>
+      <button data-q="Summarise this person's career. What could I learn from them?">Summarise this person</button>
+      <button data-q="What's worth reading in this feed? List the top items and why.">What's worth reading?</button>
+      <button data-q="Draft a short connection note to this person (under 300 characters).">Draft a connection note</button>
+    </div>
+    <form id="composer" class="composer">
+      <textarea id="input" rows="2" placeholder="Ask about this page..." disabled></textarea>
+      <button id="askBtn" class="primary" type="submit" disabled>Ask</button>
+    </form>
+  </main>
+
+  <main id="settingsView" hidden>
+    <form id="settingsForm" class="settings">
+      <label>Provider
+        <select id="provider">
+          <option value="claude">Claude (Anthropic)</option>
+          <option value="openai">OpenAI</option>
+        </select>
+      </label>
+      <div data-for="claude">
+        <label>Anthropic API key
+          <input id="anthropicKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+        </label>
+        <label>Claude model
+          <input id="claudeModel" type="text" spellcheck="false">
+        </label>
+      </div>
+      <div data-for="openai">
+        <label>OpenAI API key
+          <input id="openaiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+        </label>
+        <label>OpenAI model
+          <input id="openaiModel" type="text" spellcheck="false">
+        </label>
+      </div>
+      <label>Resume (paste text)
+        <textarea id="resume" rows="12" placeholder="Paste your resume as plain text"></textarea>
+      </label>
+      <p class="hint">Key and resume are stored only in this browser (chrome.storage.local) and sent only to the provider you pick.</p>
+      <div class="row">
+        <button class="primary" type="submit">Save</button>
+        <button id="cancelSettings" class="ghost" type="button">Cancel</button>
+        <span id="savedMsg" class="hint" hidden>Saved</span>
+      </div>
+      <hr>
+      <button id="clearAllBtn" class="danger" type="button">Delete all chat history</button>
+    </form>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

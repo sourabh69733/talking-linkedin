@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Talking LinkedIn",
+  "version": "0.1.0",
+  "description": "Chat with the page you are viewing, with your resume as context. Reads a page only when you click.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Talking LinkedIn"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "Open Talking LinkedIn"
+    }
+  }
+}
