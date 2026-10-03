@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Chat with the page you are viewing, with your resume as context. Reads a page only when you click.",
   "minimum_chrome_version": "116",
-  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel", "contextMenus"],
   "host_permissions": [
     "https://api.anthropic.com/*",
     "https://api.openai.com/*"
