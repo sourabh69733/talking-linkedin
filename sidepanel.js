@@ -171,6 +171,23 @@ function render() {
 function renderMessage(m) {
   const wrap = el('div', 'msg ' + m.role);
   wrap.append(el('div', 'body', m.content));
+  if (m.role === 'assistant') {
+    // Copy only. The user pastes and sends it on LinkedIn themselves.
+    const actions = el('div', 'actions');
+    const copy = el('button', 'ghost', 'Copy');
+    copy.type = 'button';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(m.content);
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Copy failed';
+      }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
+    });
+    actions.append(copy);
+    wrap.append(actions);
+  }
   return wrap;
 }
 

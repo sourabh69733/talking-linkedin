@@ -45,7 +45,7 @@ Job search across companies, LinkedIn data export upload, news brief, backend, s
 - [x] Settings: API key + resume (paste text)
 - [x] "Use this page" capture
 - [x] Chat with page + resume as context
-- [ ] Copy button on drafts
+- [x] Copy button on drafts
 - [ ] Load unpacked and test on job, profile, search and feed pages
 
 ## 6. Decisions
