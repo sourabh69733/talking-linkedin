@@ -2,6 +2,7 @@
 import { DEFAULTS, loadSettings, saveSettings, hasKey } from './settings.js';
 import { captureTab, isAccessError } from './capture.js';
 import { pageKey, getChat, saveChat, getLastKey, clearAllChats } from './history.js';
+import { buildSystem, ask } from './llm.js';
 
 const $ = (id) => document.getElementById(id);
 const FIELDS = ['provider', 'anthropicKey', 'openaiKey', 'claudeModel', 'openaiModel', 'resume'];
@@ -13,6 +14,7 @@ const ACCESS_HINT =
 let settings = { ...DEFAULTS };
 let key = null;   // storage key of the current page
 let chat = null;  // { url, title, text, capturedAt, messages }
+let busy = false;
 
 init();
 
@@ -61,6 +63,10 @@ async function handlePending(p) {
 }
 
 async function usePage(page) {
+  if (busy) {
+    showNotice('Wait for the current reply, then use the page again.');
+    return;
+  }
   hideNotice();
   if (!page.text) {
     showNotice('The page has no visible text yet. Wait for it to load, then try again.');
@@ -77,6 +83,19 @@ async function usePage(page) {
 
 function bindChat() {
   $('useBtn').addEventListener('click', onUsePage);
+  $('composer').addEventListener('submit', (e) => {
+    e.preventDefault();
+    send($('input').value);
+  });
+  $('input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      send($('input').value);
+    }
+  });
+  for (const b of $('suggestions').querySelectorAll('button')) {
+    b.addEventListener('click', () => send(b.dataset.q));
+  }
   $('clearBtn').addEventListener('click', async () => {
     if (!chat || !confirm('Clear the chat for this page?')) return;
     chat.messages = [];
@@ -85,11 +104,41 @@ function bindChat() {
   });
 }
 
+// Sends the question to the model provider only. Nothing is ever sent to LinkedIn.
+async function send(text) {
+  text = text.trim();
+  if (!text || !chat || busy) return;
+  if (!hasKey(settings)) {
+    showSettings(true);
+    return;
+  }
+  hideNotice();
+  const sentKey = key;
+  const sentChat = chat;
+  sentChat.messages.push({ role: 'user', content: text, at: Date.now() });
+  $('input').value = '';
+  busy = true;
+  render();
+  try {
+    const reply = await ask(settings, buildSystem(settings.resume, sentChat), sentChat.messages);
+    sentChat.messages.push({ role: 'assistant', content: reply || '(empty reply)', at: Date.now() });
+    await saveChat(sentKey, sentChat);
+  } catch (err) {
+    sentChat.messages.pop();
+    if (chat === sentChat) $('input').value = text;
+    showNotice(err.message);
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
 function render() {
   const hasPage = Boolean(chat);
   $('clearBtn').hidden = !hasPage || chat.messages.length === 0;
   $('input').disabled = !hasPage;
-  $('askBtn').disabled = !hasPage;
+  $('askBtn').disabled = !hasPage || busy;
+  $('useBtn').disabled = busy;
   $('suggestions').hidden = !hasPage || chat.messages.length > 0;
 
   const info = $('pageInfo');
@@ -111,6 +160,11 @@ function render() {
     return;
   }
   for (const m of chat.messages) box.append(renderMessage(m));
+  if (busy) {
+    const p = el('div', 'msg assistant pending');
+    p.append(el('div', 'body', 'Thinking...'));
+    box.append(p);
+  }
   box.scrollTop = box.scrollHeight;
 }
 

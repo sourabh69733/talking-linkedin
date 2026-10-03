@@ -44,7 +44,7 @@ Job search across companies, LinkedIn data export upload, news brief, backend, s
 - [x] Scaffold MV3 extension (manifest, side panel, service worker)
 - [x] Settings: API key + resume (paste text)
 - [x] "Use this page" capture
-- [ ] Chat with page + resume as context
+- [x] Chat with page + resume as context
 - [ ] Copy button on drafts
 - [ ] Load unpacked and test on job, profile, search and feed pages
 
