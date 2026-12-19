@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-look="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs mockup</title>
+<style>
+/* Mockup only. All jobs and companies are made up.
+   The markup is the same for all three looks: only CSS changes, as in the real extension. */
+* { box-sizing: border-box; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Look 1: Plain. Airy, big type, lines instead of boxes. */
+:root {
+  --bg: #ffffff; --panel: #ffffff; --ink: #14201b; --dim: #5a6761; --line: #dfe5e2;
+  --accent: #0b6b4b; --on-accent: #ffffff; --pick: #eef5f1; --field: #f3f6f4;
+  --font: "Avenir Next", "Segoe UI", system-ui, sans-serif; --meta: var(--font);
+  --size: 16px; --lead: 1.6; --radius: 6px; --row: 20px 24px; --gap: 0px; --pad: 0px;
+  --title: 34px; --weight: 600; --listw: 400px; --detailpad: 40px 56px;
+}
+/* Look 2: Night desk. Dark, dense, many jobs at once. */
+[data-look="night"] {
+  --bg: #12151c; --panel: #12151c; --ink: #e4e7ee; --dim: #98a1b3; --line: #282e3b;
+  --accent: #f0b34a; --on-accent: #1b1406; --pick: #1f2532; --field: #1b202b;
+  --font: "Helvetica Neue", Arial, sans-serif; --meta: ui-monospace, "SF Mono", Menlo, monospace;
+  --size: 14px; --lead: 1.5; --radius: 2px; --row: 9px 16px;
+  --title: 22px; --weight: 600; --listw: 460px; --detailpad: 24px 32px;
+}
+/* Look 3: Cards. Rounded, colourful, friendly. */
+[data-look="cards"] {
+  --bg: #e3e6fb; --panel: #ffffff; --ink: #1f1b4d; --dim: #5d5987; --line: #d9d8f0;
+  --accent: #4b3fd1; --on-accent: #ffffff; --pick: #ffd966; --field: #ffffff;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", sans-serif; --meta: var(--font);
+  --size: 15px; --lead: 1.55; --radius: 18px; --row: 16px 20px; --gap: 10px; --pad: 16px;
+  --title: 30px; --weight: 700; --listw: 400px; --detailpad: 32px 40px;
+}
+
+/* Mockup controls, not part of the product */
+.mock { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 16px;
+  background: #2b2b2b; color: #fff; font: 13px/1.4 system-ui, sans-serif; }
+.mock button { padding: 5px 12px; border: 1px solid #777; border-radius: 4px; color: #fff; }
+.mock button[aria-pressed="true"] { background: #fff; color: #111; border-color: #fff; }
+.mock span:last-child { color: #c9c9c9; }
+
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink);
+  font: var(--size)/var(--lead) var(--font); }
+
+.bar { display: flex; align-items: center; gap: 28px; padding: 0 24px; min-height: 56px;
+  border-bottom: 1px solid var(--line); }
+.bar nav { display: flex; gap: 24px; }
+.bar a { color: var(--dim); text-decoration: none; padding: 15px 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+.bar a:hover { color: var(--ink); }
+.bar a[aria-current] { color: var(--ink); font-weight: var(--weight); border-color: var(--accent); }
+.switch { margin-left: auto; display: flex; align-items: center; gap: 10px; color: var(--dim); white-space: nowrap; }
+.switch i { width: 38px; height: 22px; border-radius: 11px; background: var(--dim); position: relative; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); }
+.switch[aria-checked="true"] i { background: var(--accent); }
+.switch[aria-checked="true"] i::after { left: 19px; }
+
+.find { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+.find input { flex: 1 1 180px; min-width: 0; padding: 9px 14px; background: var(--field); border: 1px solid var(--line); border-radius: var(--radius); }
+.find input::placeholder { color: var(--dim); }
+.chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--listw) minmax(0, 1fr); gap: var(--pad); padding: var(--pad); }
+.list { overflow: auto; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--gap); }
+.job { display: block; width: 100%; text-align: left; padding: var(--row); background: var(--panel); border-bottom: 1px solid var(--line); }
+.job:hover { background: var(--field); }
+.job[aria-current="true"] { background: var(--pick); }
+.job b { display: block; font-weight: var(--weight); line-height: 1.35; }
+.job small { display: block; font: 0.88em/1.5 var(--meta); color: var(--dim); }
+.job[aria-current="true"] small { color: var(--ink); }
+
+.detail { overflow: auto; background: var(--panel); padding: var(--detailpad); }
+.detail > * { max-width: 68ch; }
+.detail h1 { font-size: var(--title); line-height: 1.2; font-weight: var(--weight); text-wrap: balance; }
+.detail .sub { margin-top: 8px; color: var(--dim); }
+.acts { display: flex; gap: 10px; margin: 24px 0; }
+.acts button { padding: 10px 22px; border: 1px solid var(--accent); border-radius: var(--radius); font-weight: var(--weight); color: var(--accent); }
+.acts .go { background: var(--accent); color: var(--on-accent); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; padding: 16px 0; border-block: 1px solid var(--line); }
+.facts dt { color: var(--dim); font-size: 0.88em; }
+.facts dd { font-family: var(--meta); margin: 0; }
+.detail h2 { font-size: 1.15em; font-weight: var(--weight); margin: 28px 0 8px; }
+.detail ul { padding-left: 1.2em; }
+.detail li { margin: 4px 0; }
+
+/* Night: one line per job */
+[data-look="night"] .job { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+[data-look="night"] .job b, [data-look="night"] .job small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-look="night"] .job .where { grid-column: 1; }
+[data-look="night"] .job .when { grid-column: 2; grid-row: 1; }
+[data-look="night"] .job[aria-current="true"] { box-shadow: inset 3px 0 var(--accent); }
+
+/* Cards: separate rounded pieces */
+[data-look="cards"] :is(.bar, .find, .list) { border: 0; }
+[data-look="cards"] .find { padding-block: 12px 4px; }
+[data-look="cards"] .bar a { padding: 12px 0 4px; }
+[data-look="cards"] .job { border: 0; border-radius: var(--radius); flex: none; }
+[data-look="cards"] .job:not([aria-current="true"]):hover { background: #f4f3ff; }
+[data-look="cards"] .detail { border-radius: 26px; }
+[data-look="cards"] .chip:not([aria-pressed="true"]) { background: #fff; }
+
+.off { display: none; flex: 1; place-content: center; text-align: center; padding: 40px; background: #f0f0f0; color: #444; font: 16px/1.5 system-ui, sans-serif; }
+body.is-off :is(.find, main, .bar nav) { display: none; }
+body.is-off .off { display: grid; }
+
+@media (max-width: 800px) {
+  html, body { height: auto; }
+  .bar { gap: 16px; padding-inline: 16px; } .bar nav { gap: 16px; } .switch span { display: none; }
+  .find { padding-inline: 16px; }
+  main { display: block; }
+  .list { border-right: 0; max-height: 46vh; }
+  .detail { padding: 24px 16px; }
+  [data-look="cards"] .detail { margin-top: 16px; padding: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="mock" role="group" aria-label="Mockup looks">
+  <span>Mockup</span>
+  <button data-set="plain" aria-pressed="true">1. Plain</button>
+  <button data-set="night" aria-pressed="false">2. Night desk</button>
+  <button data-set="cards" aria-pressed="false">3. Cards</button>
+  <span>Made-up jobs. Click around: jobs, filters, Save and the switch work.</span>
+</div>
+
+<header class="bar">
+  <nav aria-label="Sections">
+    <a href="#" aria-current="page">Jobs</a>
+    <a href="#">Messages</a>
+    <a href="#">Network</a>
+  </nav>
+  <button class="switch" role="switch" aria-checked="true" aria-label="New look"><span>New look</span><i></i></button>
+</header>
+
+<div class="find">
+  <input aria-label="Job title or skill" placeholder="Job title or skill" value="Backend engineer">
+  <input aria-label="Place" placeholder="Place" value="Bengaluru">
+  <button class="chip" aria-pressed="true">Past week</button>
+  <button class="chip" aria-pressed="false">Remote</button>
+  <button class="chip" aria-pressed="false">Easy Apply</button>
+</div>
+
+<main>
+  <div class="list" id="list"></div>
+  <article class="detail" id="detail"></article>
+</main>
+<div class="off"><p>Switched off: LinkedIn's normal page would show here, unchanged.</p></div>
+
+<script>
+const jobs = [
+  ["Backend Engineer, Payments", "Tarang Pay", "Bengaluru, hybrid", "2 days ago", "3 to 5 years", "Full-time"],
+  ["Senior Software Engineer, Platform", "Northbeam Systems", "Remote, India", "Today", "5+ years", "Full-time"],
+  ["Python Developer", "Kitebox Labs", "Bengaluru, on-site", "Promoted", "2 to 4 years", "Full-time"],
+  ["Backend Engineer, Search", "Marigold Health", "Bengaluru, hybrid", "3 days ago", "3+ years", "Full-time"],
+  ["Founding Engineer", "Papertrail Farms", "Remote, India", "4 days ago", "4+ years", "Full-time"],
+  ["API Engineer", "Coral Freight", "Bengaluru, on-site", "4 days ago", "2+ years", "Contract"],
+  ["Site Reliability Engineer", "Northbeam Systems", "Remote, India", "5 days ago", "4+ years", "Full-time"],
+  ["Software Engineer II, Data", "Inkwell Analytics", "Bengaluru, hybrid", "6 days ago", "3+ years", "Full-time"],
+  ["Backend Engineer, Logistics", "Coral Freight", "Bengaluru, hybrid", "6 days ago", "3 to 6 years", "Full-time"],
+  ["Staff Engineer, Infrastructure", "Tarang Pay", "Bengaluru, hybrid", "1 week ago", "8+ years", "Full-time"],
+];
+const saved = new Set();
+let current = 0;
+const list = document.getElementById("list"), detail = document.getElementById("detail");
+
+function draw() {
+  list.innerHTML = jobs.map(([t, c, w, d], i) =>
+    `<button class="job" data-i="${i}" aria-current="${i === current}"><b>${t}</b><small class="where">${c}, ${w}</small><small class="when">${d}${saved.has(i) ? ", saved" : ""}</small></button>`).join("");
+  const [t, c, w, d, e, k] = jobs[current];
+  detail.innerHTML = `<h1>${t}</h1><p class="sub">${c}</p>
+    <div class="acts"><button class="go">Apply</button><button id="save" aria-pressed="${saved.has(current)}">${saved.has(current) ? "Saved" : "Save"}</button></div>
+    <dl class="facts"><div><dt>Place</dt><dd>${w}</dd></div><div><dt>Posted</dt><dd>${d}</dd></div><div><dt>Experience</dt><dd>${e}</dd></div><div><dt>Type</dt><dd>${k}</dd></div></dl>
+    <h2>About the job</h2>
+    <p>You will join a team of six that owns the services behind our main product. You will design APIs, keep them fast and reliable, and take part in a shared on-call rota.</p>
+    <h2>What you will do</h2>
+    <ul><li>Build and run services in Python and Go</li><li>Own features from design to production</li><li>Improve tests, alerts and deploys as you go</li></ul>
+    <h2>What we look for</h2>
+    <ul><li>Solid experience with SQL and distributed systems</li><li>Clear writing and calm debugging</li><li>Interest in how customers use what you build</li></ul>`;
+}
+list.onclick = e => { const b = e.target.closest(".job"); if (!b) return; current = +b.dataset.i; const y = list.scrollTop; draw(); list.scrollTop = y; list.children[current].focus({ preventScroll: true }); detail.scrollTop = 0; };
+detail.onclick = e => { if (e.target.id !== "save") return; saved.has(current) ? saved.delete(current) : saved.add(current); draw(); document.getElementById("save").focus(); };
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true"));
+document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
+  document.documentElement.dataset.look = b.dataset.set;
+  document.querySelectorAll("[data-set]").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+document.querySelector(".switch").onclick = e => {
+  const s = e.currentTarget, on = s.getAttribute("aria-checked") !== "true";
+  s.setAttribute("aria-checked", on); document.body.classList.toggle("is-off", !on);
+};
+document.querySelector(".bar nav").onclick = e => e.preventDefault();
+draw();
+</script>
+</body>
+</html>
