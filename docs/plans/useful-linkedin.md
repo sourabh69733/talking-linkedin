@@ -248,8 +248,8 @@ S is about one worker session. M is two or three.
 - **Gate B, before Messages:** Network passed its check and ran three days
   clean; LinkedIn's email alerts for new messages are on.
 - One worker at a time. Steps 3, 4, 5, 7 and 8 share the same files.
-- This puts Network before Messages. The earlier doc had Messages first. See
-  open question 1.
+- Network comes before Messages, agreed 2026-12-20, so the riskiest section
+  is built last.
 
 ## 10. Breakage
 
@@ -369,9 +369,12 @@ A separate decision, after step 9. Nothing here is started.
 
 ## 14. Open questions
 
-1. **Order.** Network before Messages, so the riskiest section comes last?
-2. **Suggestions.** Hide "People you may know" by default, with a switch?
-3. **Mockups.** Do Messages and Network look right?
+1. **Suggestions.** Hide "People you may know" by default, with a switch?
+2. **Mockups.** Do Messages and Network look right?
+
+Both can wait until Network starts (step 7).
+
+Settled 2026-12-20: Network is built before Messages.
 
 Settled 2026-12-20: the rule wording. PROJECT.md section 3 now says the
 extension adds nothing to the page, checks structure but never reads text, and
