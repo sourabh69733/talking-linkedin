@@ -63,7 +63,7 @@ Job search across companies, LinkedIn data export upload, news brief, backend, s
 Useful LinkedIn:
 
 - [x] Agree the look from the Jobs mockup
-- [ ] Extension shell: feed block, on/off switch
+- [x] Extension shell: feed block, on/off switch (not yet tried on signed-in LinkedIn)
 - [ ] Jobs restyle
 - [ ] One week of real use
 
@@ -80,3 +80,4 @@ Useful LinkedIn:
 - 2026-10-03: Non-streaming replies in v0.1.
 - 2026-12-19: Useful LinkedIn will restyle LinkedIn's own pages, Jobs first, knowing this breaks their terms (User Agreement 8.2, item 15). It is a separate extension beside the chat panel, with its own rules in section 3.
 - 2026-12-19: The look is "Plain" from docs/mockups/jobs.html. The extension lives in its own folder, `useful-linkedin/`, loaded unpacked separately from the chat panel.
+- 2026-12-19: The repo is public on GitHub. Putting the extension in the Chrome Web Store is still undecided.
