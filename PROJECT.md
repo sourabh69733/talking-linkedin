@@ -38,14 +38,21 @@ LinkedIn's terms ban scraping and extensions that modify or automate the site. T
 ### Useful LinkedIn (separate extension)
 
 The rules above stay as they are for the chat panel. The new extension that
-restyles LinkedIn (plan: docs/ideas/useful-linkedin.md) differs in two ways only:
+restyles LinkedIn (plan: docs/plans/useful-linkedin.md) differs in two ways only:
 
 - It may have the `www.linkedin.com` host permission.
-- It may change how LinkedIn pages look: CSS, our own top bar, hiding clutter.
+- It may change how LinkedIn pages look: CSS and hiding clutter.
 
-It still never clicks, types, scrolls or sends on LinkedIn, and never reads,
-stores or sends page content. Ads stay visible. One switch brings back normal
-LinkedIn. Own browser only until publishing is decided separately.
+Limits on that:
+
+- It adds nothing to the page. LinkedIn's top bar is restyled, not replaced.
+- It may check page structure: which parts exist and are visible. It never
+  reads text, and never stores or sends page content.
+- Nothing inside Messages is ever hidden.
+- It never clicks, types, scrolls or sends on LinkedIn.
+- Ads stay visible.
+- One switch brings back normal LinkedIn.
+- Own browser only until publishing is decided separately.
 
 ## 4. Out of scope for v0.1
 
@@ -81,3 +88,4 @@ Useful LinkedIn:
 - 2026-12-19: Useful LinkedIn will restyle LinkedIn's own pages, Jobs first, knowing this breaks their terms (User Agreement 8.2, item 15). It is a separate extension beside the chat panel, with its own rules in section 3.
 - 2026-12-19: The look is "Plain" from docs/mockups/jobs.html. The extension lives in its own folder, `useful-linkedin/`, loaded unpacked separately from the chat panel.
 - 2026-12-19: The repo is public on GitHub. Putting the extension in the Chrome Web Store is still undecided.
+- 2026-12-20: Useful LinkedIn rules tightened: nothing is added to the page, structure checks only and never text, nothing hidden inside Messages.
