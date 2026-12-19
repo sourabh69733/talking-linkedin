@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-state="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network mockup</title>
+<link rel="stylesheet" href="plain.css">
+<style>
+/* Mockup only. People and companies are made up. */
+main { grid-template-columns: 260px minmax(0, 1fr); }
+.side .row { display: flex; justify-content: space-between; align-items: center; }
+.pane { min-height: 0; overflow: auto; padding: 32px 56px; }
+.pane > * { max-width: 760px; }
+.pane h1 { font-size: 34px; line-height: 1.2; font-weight: 600; margin-bottom: 4px; }
+.pane .sub { color: var(--dim); margin-bottom: 20px; }
+.pane .field { width: 100%; margin-bottom: 8px; }
+.person { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.person i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--field); display: grid; place-content: center; font-style: normal; font-weight: 600; color: var(--dim); }
+.person div { flex: 1; min-width: 0; }
+.person b { font-weight: 600; }
+.person small { display: block; color: var(--dim); font-size: 0.88em; }
+.person .acts { flex: none; display: flex; gap: 8px; }
+.pane .note { padding-inline: 0; }
+@media (max-width: 800px) {
+  .pane { padding: 24px 16px; } .pane h1 { font-size: 28px; }
+  .person { flex-wrap: wrap; } .person .acts { flex-basis: 100%; padding-left: 60px; }
+}
+</style>
+</head>
+<body>
+<div class="mock" role="group" aria-label="Mockup states">
+  <span>Mockup: Network, Plain look</span>
+  <button data-set="normal" aria-pressed="true">Normal</button>
+  <button data-set="empty" aria-pressed="false">Nothing to show</button>
+  <button data-set="changed" aria-pressed="false">LinkedIn changed the page</button>
+  <span>Made-up people. The left menu and the buttons work.</span>
+</div>
+
+<header class="bar">
+  <input class="field" aria-label="Search" placeholder="Search">
+  <nav aria-label="Sections">
+    <a href="#">Jobs</a>
+    <a href="#">Messages<b class="count">2</b></a>
+    <a href="#" aria-current="page">Network<b class="count" id="badge"></b></a>
+  </nav>
+  <a href="#" class="me">Me</a>
+</header>
+
+<main>
+  <nav class="side" aria-label="Network pages" id="menu"></nav>
+  <section class="pane">
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <input class="field" id="find" hidden>
+    <div id="people" class="when-full"></div>
+    <p class="note when-empty" id="none"></p>
+  </section>
+</main>
+
+<div class="changed">
+  <p><b>LinkedIn changed this page, so the new look is off here.</b></p>
+  <p>You would see LinkedIn's normal Network page, untouched. The toolbar icon shows a mark, and the popup says which page it is.</p>
+</div>
+
+<script>
+const P = (name, role, extra) => ({ name, role, extra });
+const views = {
+  invites: { menu: "Invitations", title: "Invitations", sub: "People who asked to connect.", none: "No pending invitations.",
+    acts: ["Accept", "Ignore"], people: [
+      P("Tanvi Kulkarni", "Backend Engineer, Coral Freight", "12 shared connections"),
+      P("Arjun Rao", "Data Engineer, Coral Freight", "Sent a note: \"We met at the Go meetup.\""),
+      P("Neha Bhatt", "Talent Partner, Tarang Pay", "3 shared connections")] },
+  sent: { menu: "Sent", title: "Sent invitations", sub: "Waiting for a reply.", none: "No sent invitations waiting.",
+    acts: ["Withdraw"], people: [P("Imran Qureshi", "CTO, Papertrail Farms", "Sent 2 weeks ago")] },
+  connections: { menu: "Connections", title: "Connections", sub: "412 people, newest first.", none: "No connections match \"zzz\".",
+    find: "Search connections", acts: ["Message"], people: [
+      P("Meera Iyer", "Staff Engineer, Marigold Health", "Connected 3 days ago"),
+      P("Kabir Sethi", "Founder, Papertrail Farms", "Connected last week"),
+      P("Divya Nair", "Product Designer, Inkwell Analytics", "Connected in November"),
+      P("Rohan Mehta", "Recruiter, Northbeam Systems", "Connected in October")] },
+  search: { menu: "Find people", title: "People", sub: "Results for \"platform engineer bengaluru\".", none: "No people match \"zzz\".",
+    find: "Search people", acts: ["Connect"], people: [
+      P("Sana Kapoor", "Platform Engineer, Northbeam Systems", "2nd, 8 shared connections"),
+      P("Vikram Joshi", "Senior Platform Engineer, Tarang Pay", "2nd, 2 shared connections"),
+      P("Leela Menon", "Site Reliability Engineer, Inkwell Analytics", "3rd")] },
+};
+let view = "invites";
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+function draw() {
+  const menu = $("menu"); menu.replaceChildren();
+  for (const [key, v] of Object.entries(views)) {
+    const row = el("button", "row"); row.dataset.view = key; row.setAttribute("aria-current", key === view);
+    row.append(el("b", "", v.menu));
+    if (key === "invites") row.append(el("span", "count", String(v.people.length || "")));
+    menu.append(row);
+  }
+  const v = views[view];
+  $("title").textContent = v.title; $("sub").textContent = v.sub; $("none").textContent = v.none;
+  $("find").hidden = !v.find; $("find").placeholder = v.find || ""; $("find").className = "field";
+  $("find").value = document.documentElement.dataset.state === "empty" && v.find ? "zzz" : "";
+  const box = $("people"); box.replaceChildren();
+  v.people.forEach((p, i) => {
+    const row = el("div", "person"), text = el("div"), acts = el("div", "acts");
+    text.append(el("b", "", p.name), el("small", "", p.role), el("small", "", p.extra));
+    v.acts.forEach((a, n) => { const b = el("button", "btn" + (n === 0 && v.acts.length > 1 ? " go" : n > 0 ? " quiet" : ""), a); b.dataset.i = i; acts.append(b); });
+    row.append(el("i", "", p.name.split(" ").map(w => w[0]).join("")), text, acts); box.append(row);
+  });
+  if (!v.people.length) { box.append(el("p", "note", v.none)); }
+  $("badge").textContent = views.invites.people.length || "";
+}
+$("menu").onclick = e => { const r = e.target.closest(".row"); if (!r) return; view = r.dataset.view; draw(); $("menu").querySelector('[aria-current="true"]').focus(); };
+$("people").onclick = e => {
+  const b = e.target.closest(".btn"); if (!b) return;
+  if (view === "invites" || view === "sent") { views[view].people.splice(+b.dataset.i, 1); draw(); }
+  else if (b.textContent === "Connect") { b.textContent = "Pending"; b.className = "btn quiet"; }
+};
+document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
+  document.documentElement.dataset.state = b.dataset.set;
+  document.querySelectorAll("[data-set]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw();
+});
+document.querySelector(".bar").onclick = e => { if (e.target.closest("a")) e.preventDefault(); };
+draw();
+</script>
+</body>
+</html>

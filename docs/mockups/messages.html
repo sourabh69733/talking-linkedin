@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-state="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages mockup</title>
+<link rel="stylesheet" href="plain.css">
+<style>
+/* Mockup only. People and messages are made up. */
+main { grid-template-columns: 400px minmax(0, 1fr); }
+.row.unread b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent); }
+.row.unread b, .row.unread small { font-weight: 700; color: var(--ink); }
+.thread { min-height: 0; display: flex; flex-direction: column; }
+.thread header { padding: 18px 40px; border-bottom: 1px solid var(--line); }
+.thread h1 { font-size: 22px; line-height: 1.3; font-weight: 600; }
+.thread header p { color: var(--dim); }
+.msgs { flex: 1; min-height: 0; overflow: auto; padding: 24px 40px; display: grid; gap: 18px; align-content: start; }
+.msg { max-width: 62ch; }
+.msg small { display: block; color: var(--dim); font-size: 0.88em; }
+.msg.mine { justify-self: end; padding: 10px 16px; background: var(--pick); border-radius: var(--radius); }
+.send { display: flex; gap: 10px; padding: 16px 40px; border-top: 1px solid var(--line); }
+.send .field { flex: 1; }
+@media (max-width: 800px) {
+  .thread header, .msgs, .send { padding-inline: 16px; }
+  .msgs { max-height: none; }
+}
+</style>
+</head>
+<body>
+<div class="mock" role="group" aria-label="Mockup states">
+  <span>Mockup: Messages, Plain look</span>
+  <button data-set="normal" aria-pressed="true">Normal</button>
+  <button data-set="empty" aria-pressed="false">Search with no results</button>
+  <button data-set="changed" aria-pressed="false">LinkedIn changed the page</button>
+  <span>Made-up people. Click a conversation, or type and send.</span>
+</div>
+
+<header class="bar">
+  <input class="field" aria-label="Search" placeholder="Search">
+  <nav aria-label="Sections">
+    <a href="#">Jobs</a>
+    <a href="#" aria-current="page">Messages<b class="count" id="unread"></b></a>
+    <a href="#">Network<b class="count">3</b></a>
+  </nav>
+  <a href="#" class="me">Me</a>
+</header>
+
+<main>
+  <section class="side" aria-label="Conversations">
+    <div class="tools">
+      <input class="field" id="find" aria-label="Search messages" placeholder="Search messages">
+      <div class="tabs"><button aria-pressed="true">Focused</button><button aria-pressed="false">Other</button></div>
+    </div>
+    <div id="list" class="when-full"></div>
+    <p class="note when-empty">No messages match "zzz".</p>
+  </section>
+  <article class="thread when-full">
+    <header><h1 id="name"></h1><p id="role"></p></header>
+    <div class="msgs" id="msgs"></div>
+    <form class="send" id="send">
+      <input class="field" id="text" aria-label="Write a message" placeholder="Write a message" autocomplete="off">
+      <button class="btn go">Send</button>
+    </form>
+  </article>
+  <p class="note when-empty">Pick a conversation to read it.</p>
+</main>
+
+<div class="changed">
+  <p><b>LinkedIn changed this page, so the new look is off here.</b></p>
+  <p>You would see LinkedIn's normal Messages page, untouched, with every message. The toolbar icon shows a mark, and the popup says which page it is.</p>
+</div>
+
+<script>
+const chats = [
+  { name: "Asha Verma", role: "Engineering Manager, Tarang Pay", time: "10:42", unread: true, msgs: [
+    ["Asha Verma", "Tue 16:05", "Hi, thanks for applying to the Payments role. Your work on ledgers stood out."],
+    ["You", "Tue 18:20", "Thanks Asha. Happy to talk whenever suits you."],
+    ["Asha Verma", "10:42", "Could you do a 30 minute call on Thursday at 4 pm?"]] },
+  { name: "Rohan Mehta", role: "Recruiter, Northbeam Systems", time: "09:15", unread: true, msgs: [
+    ["Rohan Mehta", "09:15", "We have a Platform opening that fits your profile. Is this a good week to talk?"]] },
+  { name: "Kitebox Labs", role: "Sponsored", time: "Mon", ad: true, msgs: [
+    ["Kitebox Labs", "Mon", "We are hiring Python developers in Bengaluru. See open roles."]] },
+  { name: "Meera Iyer", role: "Staff Engineer, Marigold Health", time: "Sun", msgs: [
+    ["You", "Sat 11:02", "Congrats on the new role! How is the search team?"],
+    ["Meera Iyer", "Sun 20:14", "Thank you! Small team, lots to build. Let's catch up next month."]] },
+  { name: "Kabir Sethi", role: "Founder, Papertrail Farms", time: "12 Dec", msgs: [
+    ["Kabir Sethi", "12 Dec", "Good to meet you at the meetup. Sending the deck I mentioned."],
+    ["You", "12 Dec", "Got it, thanks. I'll read it this week."]] },
+  { name: "Divya Nair", role: "Product Designer, Inkwell Analytics", time: "8 Dec", msgs: [
+    ["Divya Nair", "8 Dec", "Do you know anyone on the data team at Coral Freight?"],
+    ["You", "8 Dec", "Yes, I can introduce you to Arjun."]] },
+];
+let current = 0;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+function draw() {
+  const list = $("list"); list.replaceChildren();
+  chats.forEach((c, i) => {
+    const row = el("button", "row" + (c.unread ? " unread" : ""));
+    row.setAttribute("aria-current", i === current); row.dataset.i = i;
+    const who = el("div", "who"); const b = el("b", "", c.name);
+    if (c.ad) b.append(el("span", "tag", "Sponsored"));
+    who.append(b, el("span", "", c.time));
+    const last = c.msgs[c.msgs.length - 1];
+    row.append(who, el("small", "", (last[0] === "You" ? "You: " : "") + last[2]));
+    list.append(row);
+  });
+  const c = chats[current];
+  $("name").textContent = c.name; $("role").textContent = c.role;
+  const msgs = $("msgs"); msgs.replaceChildren();
+  c.msgs.forEach(([from, time, text]) => {
+    const m = el("div", "msg" + (from === "You" ? " mine" : ""));
+    m.append(el("small", "", from + ", " + time), el("p", "", text)); msgs.append(m);
+  });
+  msgs.scrollTop = msgs.scrollHeight;
+  $("unread").textContent = chats.filter(c => c.unread).length || "";
+}
+$("list").onclick = e => { const r = e.target.closest(".row"); if (!r) return; current = +r.dataset.i; chats[current].unread = false; draw(); $("list").children[current].focus({ preventScroll: true }); };
+$("send").onsubmit = e => { e.preventDefault(); const t = $("text").value.trim(); if (!t) return; chats[current].msgs.push(["You", "Now", t]); chats[current].time = "Now"; $("text").value = ""; draw(); $("text").focus(); };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b)));
+document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
+  document.documentElement.dataset.state = b.dataset.set;
+  $("find").value = b.dataset.set === "empty" ? "zzz" : "";
+  document.querySelectorAll("[data-set]").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+document.querySelector(".bar").onclick = e => { if (e.target.closest("a")) e.preventDefault(); };
+draw();
+</script>
+</body>
+</html>
