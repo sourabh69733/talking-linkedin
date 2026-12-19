@@ -1,7 +1,10 @@
 # Useful LinkedIn
 
-Plan agreed 2026-12-19: restyle LinkedIn's pages (option A), Jobs first. No
-extension code yet. Step 1, the mockup, is at [mockups/jobs.html](../mockups/jobs.html).
+Direction agreed 2026-12-19: restyle LinkedIn's pages (option A), Jobs first,
+in the Plain look. The feed block is built.
+
+The full plan for Jobs, Network and Messages is in
+[plans/useful-linkedin.md](../plans/useful-linkedin.md). Where the two differ, the plan wins.
 
 Idea: a browser extension that keeps the useful parts of LinkedIn, drops the
 rest, and looks and feels different. Anyone can use it. LinkedIn is first,
