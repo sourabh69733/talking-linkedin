@@ -39,7 +39,7 @@ is built. See "Not verified" at the end.
   inside a dialog.
 - No network requests, no analytics. Nothing leaves the browser.
 
-Two of these sharpen what PROJECT.md says today. See open question 1.
+PROJECT.md section 3 holds these rules since 2026-12-20.
 
 ## 3. Recognising a page
 
@@ -249,7 +249,7 @@ S is about one worker session. M is two or three.
   clean; LinkedIn's email alerts for new messages are on.
 - One worker at a time. Steps 3, 4, 5, 7 and 8 share the same files.
 - This puts Network before Messages. The earlier doc had Messages first. See
-  open question 2.
+  open question 1.
 
 ## 10. Breakage
 
@@ -369,15 +369,13 @@ A separate decision, after step 9. Nothing here is started.
 
 ## 14. Open questions
 
-1. **Rule wording.** OK to change PROJECT.md section 3 for this extension to:
-   - "It adds nothing to the page. LinkedIn's top bar is restyled, not replaced."
-     (Today it says "our own top bar".)
-   - "It may check page structure: which parts exist and are visible. It never
-     reads text."
-   - "Nothing inside Messages is ever hidden."
-2. **Order.** Network before Messages, so the riskiest section comes last?
-3. **Suggestions.** Hide "People you may know" by default, with a switch?
-4. **Mockups.** Do Messages and Network look right?
+1. **Order.** Network before Messages, so the riskiest section comes last?
+2. **Suggestions.** Hide "People you may know" by default, with a switch?
+3. **Mockups.** Do Messages and Network look right?
+
+Settled 2026-12-20: the rule wording. PROJECT.md section 3 now says the
+extension adds nothing to the page, checks structure but never reads text, and
+hides nothing inside Messages.
 
 ## Not verified
 
