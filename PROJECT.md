@@ -35,6 +35,18 @@ LinkedIn's terms ban scraping and extensions that modify or automate the site. T
 - No `linkedin.com` host permission. Use `activeTab` only.
 - Do not inject UI into LinkedIn pages in v0.1.
 
+### Useful LinkedIn (separate extension)
+
+The rules above stay as they are for the chat panel. The new extension that
+restyles LinkedIn (plan: docs/ideas/useful-linkedin.md) differs in two ways only:
+
+- It may have the `www.linkedin.com` host permission.
+- It may change how LinkedIn pages look: CSS, our own top bar, hiding clutter.
+
+It still never clicks, types, scrolls or sends on LinkedIn, and never reads,
+stores or sends page content. Ads stay visible. One switch brings back normal
+LinkedIn. Own browser only until publishing is decided separately.
+
 ## 4. Out of scope for v0.1
 
 Job search across companies, LinkedIn data export upload, news brief, backend, sync.
@@ -48,6 +60,13 @@ Job search across companies, LinkedIn data export upload, news brief, backend, s
 - [x] Copy button on drafts
 - [ ] Load unpacked and test on job, profile, search and feed pages
 
+Useful LinkedIn:
+
+- [x] Agree the look from the Jobs mockup
+- [ ] Extension shell: feed block, on/off switch
+- [ ] Jobs restyle
+- [ ] One week of real use
+
 ## 6. Decisions
 
 - 2026-10-03: v0.1 is client-side only, user brings own API key.
@@ -59,3 +78,5 @@ Job search across companies, LinkedIn data export upload, news brief, backend, s
 - 2026-10-03: Claude is called directly with the `anthropic-dangerous-direct-browser-access` header. Default model `claude-sonnet-5-5`; models are editable in Settings.
 - 2026-10-03: Page text capped at 60k chars. Chats keyed by URL without hash and tracking params (`trk`, `refId`, ...).
 - 2026-10-03: Non-streaming replies in v0.1.
+- 2026-12-19: Useful LinkedIn will restyle LinkedIn's own pages, Jobs first, knowing this breaks their terms (User Agreement 8.2, item 15). It is a separate extension beside the chat panel, with its own rules in section 3.
+- 2026-12-19: The look is "Plain" from docs/mockups/jobs.html. The extension lives in its own folder, `useful-linkedin/`, loaded unpacked separately from the chat panel.
