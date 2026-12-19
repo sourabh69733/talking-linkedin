@@ -71,8 +71,15 @@ Useful LinkedIn:
 
 - [x] Agree the look from the Jobs mockup
 - [x] Extension shell: feed block, on/off switch (not yet tried on signed-in LinkedIn)
+- [ ] Check the feed block on signed-in LinkedIn
+- [ ] Test kit for saved pages
+- [ ] Base: page kinds, check and fallback, popup switches
+- [ ] Top bar
 - [ ] Jobs restyle
 - [ ] One week of real use
+- [ ] Network restyle
+- [ ] Messages restyle
+- [ ] Two weeks with all three on
 
 ## 6. Decisions
 
@@ -89,3 +96,4 @@ Useful LinkedIn:
 - 2026-12-19: The look is "Plain" from docs/mockups/jobs.html. The extension lives in its own folder, `useful-linkedin/`, loaded unpacked separately from the chat panel.
 - 2026-12-19: The repo is public on GitHub. Putting the extension in the Chrome Web Store is still undecided.
 - 2026-12-20: Useful LinkedIn rules tightened: nothing is added to the page, structure checks only and never text, nothing hidden inside Messages.
+- 2026-12-20: Build order is Jobs, Network, Messages. Messages is last because a missed message is the worst failure. Steps and gates: docs/plans/useful-linkedin.md section 9.
