@@ -2,6 +2,8 @@
 
 Chrome side panel that lets you chat with the page you are viewing, with your resume as context. Reads a page only when you click. Never clicks, types, scrolls or sends anything on LinkedIn. See [PROJECT.md](PROJECT.md).
 
+This repo also holds a second, separate extension: [Useful LinkedIn](useful-linkedin/README.md), which opens Jobs instead of the home feed. It changes how LinkedIn behaves, which LinkedIn's terms don't allow, so using it puts your account at some risk.
+
 ## Load unpacked
 
 1. Open `chrome://extensions`.
